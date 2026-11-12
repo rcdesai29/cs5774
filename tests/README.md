@@ -1,0 +1,13 @@
+# Project 4B scripts
+
+Both scripts read the logins from a `creds.env` file you pass in. It is not saved here because it holds passwords. Make one with these four lines, using the logins from the README PDF:
+
+```
+SU_EMAIL=...
+SU_PASS=...
+TEST_EMAIL=...
+TEST_PASS=...
+```
+
+- `rules_test.py` checks that signed-out users and other users can't create, edit or delete the test user's games, and that the owner can. Start PocketBase first, then run `python3 rules_test.py creds.env`. It prints `ALL RULE CHECKS PASS` or stops with an error.
+- `setup_pocketbase.py` builds the `games` collection, the test user and the 6 seed games in an empty `pb_data`. You only need it to rebuild the data from scratch.

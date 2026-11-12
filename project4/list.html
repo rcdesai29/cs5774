@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse games | RecPickup</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home-signed-in.html">RecPickup</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="home-signed-in.html">Home</a></li>
+          <li><a href="list.html" aria-current="page">Browse</a></li>
+          <li><a href="add.html">Post</a></li>
+          <li><a href="home-signed-in.html#your-stats">Profile</a></li>
+        </ul>
+      </nav>
+      <a class="account-link" href="index.html">Sign out</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Browse games</h1>
+
+    <div class="list-toolbar">
+      <form class="search-form" action="search.html" method="get" role="search">
+        <label class="visually-hidden" for="list-search">Search games</label>
+        <input type="search" id="list-search" name="q" placeholder="Try &ldquo;tennis&rdquo;">
+        <button type="submit" class="btn">Search</button>
+      </form>
+      <div class="sort-control">
+        <label class="visually-hidden" for="sort">Sort results</label>
+        <select id="sort" name="sort">
+          <option selected>Sort: Soonest first</option>
+          <option>Sort: Most open spots</option>
+          <option>Sort: Recently posted</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="browse-layout">
+      <aside class="filters" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Filters</h2>
+        <form action="list.html" method="get">
+          <div class="field">
+            <label for="filter-sport">Sport</label>
+            <select id="filter-sport" name="sport">
+              <option selected>All sports</option>
+              <option>Basketball</option>
+              <option>Soccer</option>
+              <option>Tennis</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-date">Date</label>
+            <select id="filter-date" name="date">
+              <option selected>Any day</option>
+              <option>Mon, Sep 28</option>
+              <option>Tue, Sep 29</option>
+              <option>Wed, Sep 30</option>
+              <option>Thu, Oct 1</option>
+              <option>Fri, Oct 2</option>
+              <option>Sat, Oct 3</option>
+              <option>Sun, Oct 4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-court">Court</label>
+            <select id="filter-court" name="court">
+              <option selected>Any court</option>
+              <option>Court 1, North Gym</option>
+              <option>Court 2, North Gym</option>
+              <option>Court 3, North Gym</option>
+              <option>Court 4, South Gym</option>
+              <option>Turf Field, Field House</option>
+              <option>Tennis Court 1, Tennis Center</option>
+              <option>Tennis Court 2, Tennis Center</option>
+              <option>Tennis Court 3, Tennis Center</option>
+            </select>
+          </div>
+          <div class="checkbox-field">
+            <input type="checkbox" id="filter-open" name="open">
+            <label for="filter-open">Only games with open spots</label>
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <button type="reset" class="btn">Clear filters</button>
+          </div>
+        </form>
+      </aside>
+
+      <section aria-labelledby="results-heading">
+        <div class="results-header">
+          <h2 id="results-heading" class="small-heading">Results</h2>
+          <p class="section-note" id="list-note">Loading&hellip;</p>
+        </div>
+
+        <p class="panel-box load-status" id="list-status" role="status">Loading games&hellip;</p>
+        <ul class="game-list" id="game-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="#">Hours</a></li>
+        <li><a href="#">Court map</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <p class="footer-note">Rec complex courts are open 6 am to 11 pm on weekdays and 8 am to 10 pm on weekends.</p>
+    </div>
+  </footer>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
