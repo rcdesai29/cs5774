@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post a game | RecPickup</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home-signed-in.html">RecPickup</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="home-signed-in.html">Home</a></li>
+          <li><a href="list.html">Browse</a></li>
+          <li><a href="add.html" aria-current="page">Post</a></li>
+          <li><a href="home-signed-in.html#your-stats">Profile</a></li>
+        </ul>
+      </nav>
+      <a class="account-link" href="index.html">Sign out</a>
+    </div>
+  </header>
+
+  <main id="main" class="container post-page">
+    <h1 id="form-heading">Post a game</h1>
+    <p class="panel-box load-status" id="form-status" role="status" hidden></p>
+    <p class="hint" id="form-required-hint">Fields marked <span class="required-mark">*</span> are required.</p>
+
+    <form class="post-form" id="game-form" action="detail.html" method="get" novalidate>
+
+      <div class="form-section">
+        <fieldset>
+          <legend>Sport <span class="required-mark">*</span></legend>
+          <div class="radio-row">
+            <label><input type="radio" name="sport" value="Basketball" required> Basketball</label>
+            <label><input type="radio" name="sport" value="Soccer"> Soccer</label>
+            <label><input type="radio" name="sport" value="Tennis" checked> Tennis</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-section">
+        <div class="field-row">
+          <div class="field">
+            <label for="game-date">Date <span class="required-mark">*</span></label>
+            <select id="game-date" name="date" required>
+              <option value="">Choose a date</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="game-court">Court <span class="required-mark">*</span></label>
+            <select id="game-court" name="court" required>
+              <option value="">Choose a court</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="game-length">Length <span class="required-mark">*</span></label>
+            <select id="game-length" name="length" required></select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Time slot <span class="required-mark">*</span></legend>
+          <p class="hint" id="slot-hint" role="status">Choose a date and a court to see open times.</p>
+          <div class="slot-grid"></div>
+        </fieldset>
+      </div>
+
+      <div class="form-section players-notes">
+        <fieldset>
+          <legend>Players <span class="required-mark">*</span></legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="min-players">Minimum</label>
+              <input type="number" id="min-players" name="min" min="2" max="4" value="2" required aria-describedby="players-hint">
+            </div>
+            <div class="field">
+              <label for="max-players">Maximum</label>
+              <input type="number" id="max-players" name="max" min="2" max="4" value="4" required aria-describedby="players-hint">
+            </div>
+          </div>
+          <p class="hint" id="players-hint">Minimum can't be more than maximum. Tennis allows 2 to 4.</p>
+          <div class="field">
+            <label for="joined-count">Already joined</label>
+            <input type="number" id="joined-count" name="joined" min="0" max="4" value="1">
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="game-notes">Notes</label>
+          <textarea id="game-notes" name="notes" rows="4" placeholder="Skill level, what to bring, where to meet"></textarea>
+        </div>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="form-actions">
+        <a class="btn" id="cancel-link" href="list.html">Cancel</a>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Post game</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="#">Hours</a></li>
+        <li><a href="#">Court map</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <p class="footer-note">Rec complex courts are open 6 am to 11 pm on weekdays and 8 am to 10 pm on weekends.</p>
+    </div>
+  </footer>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/pb.js"></script>
+  <script src="js/courts.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

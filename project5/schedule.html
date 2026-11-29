@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule a game | RecPickup</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home-signed-in.html">RecPickup</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="home-signed-in.html">Home</a></li>
+          <li><a href="list.html">Browse</a></li>
+          <li><a href="schedule.html" aria-current="page">Post</a></li>
+          <li><a href="home-signed-in.html#your-stats">Profile</a></li>
+        </ul>
+      </nav>
+      <a class="account-link" href="index.html">Sign out</a>
+    </div>
+  </header>
+
+  <main id="main" class="container schedule-page">
+    <h1>Schedule a game</h1>
+    <p class="hint">Every court for one day is on the grid. Drag the New game card onto it. Slots with a dashed outline fit your game.</p>
+
+    <div class="schedule-controls">
+      <fieldset>
+        <legend>Sport</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="sched-sport" value="Basketball" checked> Basketball</label>
+          <label><input type="radio" name="sched-sport" value="Soccer"> Soccer</label>
+          <label><input type="radio" name="sched-sport" value="Tennis"> Tennis</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="sched-date">Day</label>
+        <select id="sched-date"></select>
+      </div>
+      <div class="field">
+        <label for="sched-length">Game length</label>
+        <select id="sched-length"></select>
+      </div>
+    </div>
+
+    <p class="schedule-msg" id="schedule-msg" role="status" aria-live="polite"></p>
+
+    <div class="schedule-layout">
+      <aside class="schedule-tray" aria-label="New game">
+        <h2 class="small-heading">New game</h2>
+        <div class="drag-card" id="new-card" tabindex="0" role="button" aria-describedby="drag-help">
+          <span class="drag-card-sport"></span>
+          <span class="drag-card-length"></span>
+        </div>
+        <p class="hint" id="drag-help">Drag it onto the grid. With a keyboard: press Enter, move with the arrow keys, Enter to place, Esc to cancel.</p>
+        <ul class="schedule-legend">
+          <li><span class="swatch swatch-fits"></span> Fits your game</li>
+          <li><span class="swatch swatch-booked"></span> Booked</li>
+          <li><span class="swatch swatch-own"></span> Your game (drag to move)</li>
+          <li><span class="swatch swatch-closed"></span> Closed by staff</li>
+        </ul>
+      </aside>
+      <div class="schedule-scroll">
+        <p class="panel-box load-status" id="schedule-status" role="status">Loading courts…</p>
+        <div class="schedule-grid" id="schedule-grid" aria-label="Courts and times" hidden></div>
+      </div>
+    </div>
+    <p class="visually-hidden" id="schedule-live" aria-live="assertive"></p>
+
+    <dialog class="schedule-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
+      <form id="game-dialog-form" novalidate>
+        <h2 id="game-dialog-title">Post this game?</h2>
+        <p class="dialog-summary" id="game-dialog-summary"></p>
+        <div class="field-row">
+          <div class="field">
+            <label for="dlg-min">Min players</label>
+            <input type="number" id="dlg-min" min="2" required>
+          </div>
+          <div class="field">
+            <label for="dlg-max">Max players</label>
+            <input type="number" id="dlg-max" min="2" required>
+          </div>
+          <div class="field">
+            <label for="dlg-joined">Already joined</label>
+            <input type="number" id="dlg-joined" min="0" value="1">
+          </div>
+        </div>
+        <div class="field">
+          <label for="dlg-notes">Notes</label>
+          <textarea id="dlg-notes" rows="3" placeholder="Skill level, what to bring, where to meet"></textarea>
+        </div>
+        <p class="form-error" id="game-dialog-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn dialog-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="game-dialog-submit">Post game</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="schedule-dialog" id="move-dialog" aria-labelledby="move-dialog-title">
+      <form id="move-dialog-form" novalidate>
+        <h2 id="move-dialog-title">Move your game?</h2>
+        <p class="dialog-summary" id="move-dialog-summary"></p>
+        <p class="form-error" id="move-dialog-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn dialog-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="move-dialog-submit">Move game</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="#">Hours</a></li>
+        <li><a href="#">Court map</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <p class="footer-note">Rec complex courts are open 6 am to 11 pm on weekdays and 8 am to 10 pm on weekends.</p>
+    </div>
+  </footer>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/pb.js"></script>
+  <script src="js/courts.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/schedule.js"></script>
+</body>
+</html>
