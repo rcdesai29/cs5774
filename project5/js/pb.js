@@ -101,6 +101,23 @@
     createGame: function (data) { return request('POST', gamePath(), data); },
     updateGame: function (id, data) { return request('PATCH', gamePath(id), data); },
     deleteGame: function (id) { return request('DELETE', gamePath(id)); },
+    // { gameId: joinId } for each game the signed-in user joined; the API only returns their own joins
+    myJoinedIds: function () {
+      if (!getAuth()) {
+        return Promise.resolve({});
+      }
+      return request('GET', '/collections/joins/records?perPage=200&fields=id,game').then(function (res) {
+        var ids = {};
+        res.items.forEach(function (j) { ids[j.game] = j.id; });
+        return ids;
+      });
+    },
+    joinGame: function (gameId) {
+      return request('POST', '/collections/joins/records', { game: gameId, user: getAuth().record.id });
+    },
+    leaveGame: function (joinId) {
+      return request('DELETE', '/collections/joins/records/' + encodeURIComponent(joinId));
+    },
     dayItems: dayItems
   };
 }(this));

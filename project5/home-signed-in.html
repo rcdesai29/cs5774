@@ -51,37 +51,16 @@
     <div class="dashboard-layout">
       <section aria-labelledby="upcoming-heading">
         <div class="section-header">
-          <h2 id="upcoming-heading">Your upcoming games</h2>
+          <h2 id="upcoming-heading">Games you posted</h2>
         </div>
-        <ul class="game-list">
-          <li class="game">
-            <div class="game-info">
-              <p class="game-sport">Soccer</p>
-              <h3 class="game-time"><a href="detail.html">Sun, Oct 4, 2:00&ndash;3:30 pm</a></h3>
-              <p class="game-court">Turf Field, Field House</p>
-            </div>
-            <p class="game-count">11 of 14 joined</p>
-            <button type="button" class="btn game-action" aria-label="Drop out of soccer on Sunday, October 4">Drop out</button>
-          </li>
-          <li class="game">
-            <div class="game-info">
-              <p class="game-sport">Tennis</p>
-              <h3 class="game-time"><a href="detail.html">Tue, Oct 6, 7:00&ndash;8:30 pm</a></h3>
-              <p class="game-court">Tennis Court 1, Tennis Center</p>
-            </div>
-            <p class="game-count">2 of 4 joined</p>
-            <button type="button" class="btn game-action" aria-label="Drop out of tennis on Tuesday, October 6">Drop out</button>
-          </li>
-          <li class="game">
-            <div class="game-info">
-              <p class="game-sport">Basketball</p>
-              <h3 class="game-time"><a href="detail.html">Thu, Oct 8, 6:00&ndash;7:30 pm</a></h3>
-              <p class="game-court">Court 1, North Gym</p>
-            </div>
-            <p class="game-count">5 of 10 joined</p>
-            <button type="button" class="btn game-action" aria-label="Drop out of basketball on Thursday, October 8">Drop out</button>
-          </li>
-        </ul>
+        <p class="panel-box load-status" id="my-games-status" role="status">Loading your games&hellip;</p>
+        <ul class="game-list" id="my-games"></ul>
+
+        <div class="section-header">
+          <h2 id="joined-heading">Games you joined</h2>
+        </div>
+        <p class="panel-box load-status" id="joined-games-status" role="status">Loading your games&hellip;</p>
+        <ul class="game-list" id="joined-games" aria-labelledby="joined-heading"></ul>
       </section>
 
       <div class="side-column">

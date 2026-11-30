@@ -101,6 +101,11 @@
 
     $('.game-list').on('click', '.join-btn', function () {
       var $button = $(this);
+      if ($button.attr('data-game-id')) {
+        joinFromRow($button, $button.attr('data-game-id'));
+        return;
+      }
+      // below: the Project 3 mock rows on search.html, which aren't saved
 
       // go up to the game row, then down to its count
       var $game = $button.closest('.game');
@@ -167,8 +172,24 @@
   var getAuth = RecPB.getAuth;
   var PLAYER_LIMITS = RecCourts.PLAYER_LIMITS;
 
-  function gameRow(record) {
-    return buildGameRow({
+  // Replaces the Join button on games you posted or already joined
+  function stateTag(text) {
+    return $('<p>', { 'class': 'game-action game-state', text: text });
+  }
+
+  function joinButton(gameId) {
+    return $('<button>', { type: 'button', 'class': 'btn game-action join-btn', text: 'Join', 'data-game-id': gameId });
+  }
+
+  function leaveRow(joinId) {
+    return $('<p>', { 'class': 'leave-row' }).append(
+      $('<button>', { type: 'button', 'class': 'leave-btn', text: 'Leave this game', 'data-join-id': joinId })
+    );
+  }
+
+  // joinedIds: { gameId: joinId } from RecPB.myJoinedIds()
+  function gameRow(record, joinedIds) {
+    var $row = buildGameRow({
       id: record.id,
       sport: record.sport,
       time: record.date + ', ' + record.time,
@@ -176,6 +197,81 @@
       joined: record.joined,
       max: record.max_players
     });
+    var auth = getAuth();
+    var $action = $row.find('.game-action');
+    if (auth && record.owner === auth.record.id) {
+      $row.addClass('is-mine').find('.game-sport').append(' · ', $('<span>', { 'class': 'own-tag', text: 'Posted by you' }));
+      $action.replaceWith(stateTag('Your game'));
+    } else if (joinedIds && joinedIds[record.id]) {
+      $row.addClass('is-joined').attr('data-game-id', record.id).append(leaveRow(joinedIds[record.id]));
+      $action.replaceWith(stateTag('You\'re in'));
+    } else {
+      $action.attr('data-game-id', record.id);
+    }
+    return $row;
+  }
+
+  function loadGames() {
+    return Promise.all([RecPB.listGames(), RecPB.myJoinedIds()]).then(function (res) {
+      return { items: res[0].items, joined: res[1] };
+    });
+  }
+
+  // Saves a Join from a PocketBase game row; signed-out users go to sign in first
+  function joinFromRow($button, gameId) {
+    if (!getAuth()) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var $game = $button.closest('.game');
+    $game.find('.join-error').remove();
+    $button.prop('disabled', true).text('Joining…');
+    RecPB.joinGame(gameId).then(function (join) {
+      bumpCount($game, 1);
+      $button.replaceWith(stateTag('You\'re in'));
+      $game.addClass('is-joined').attr('data-game-id', gameId).append(leaveRow(join.id));
+    }).catch(function (err) {
+      $button.prop('disabled', false).text('Join');
+      $game.append($('<p>', { 'class': 'join-error', role: 'alert', text: err.message }));
+    });
+  }
+
+  function bumpCount($game, by) {
+    var $count = $game.find('.game-count');
+    var match = $count.text().match(/(\d+) of (\d+)/);
+    if (match) {
+      $count.text((parseInt(match[1], 10) + by) + ' of ' + match[2] + ' joined');
+    }
+  }
+
+  // Leave a joined game: the row goes back to a Join button (or off the profile's joined list)
+  function initLeaveButtons() {
+    $('.game-list').on('click', '.leave-btn', function () {
+      var $button = $(this);
+      var $game = $button.closest('.game');
+      $game.find('.join-error').remove();
+      $button.prop('disabled', true).text('Leaving…');
+      RecPB.leaveGame($button.attr('data-join-id')).then(function () {
+        var $joinedList = $game.closest('#joined-games');
+        if ($joinedList.length) {
+          $game.remove();
+          if (!$joinedList.children().length) {
+            $('#joined-games-status').empty().append('You haven\'t joined any games yet. ', $('<a>', { href: 'list.html', text: 'Browse games' }), '.').prop('hidden', false);
+          }
+          return;
+        }
+        bumpCount($game, -1);
+        $game.removeClass('is-joined').find('.leave-row').remove();
+        $game.find('.game-state').replaceWith(joinButton($game.attr('data-game-id')));
+      }).catch(function (err) {
+        $button.prop('disabled', false).text('Leave this game');
+        $game.append($('<p>', { 'class': 'join-error', role: 'alert', text: err.message }));
+      });
+    });
+  }
+
+  function dayOrder(g) {
+    return RecCourts.DAYS.indexOf(g.date) * 1440 + (g.start_min || 0);
   }
 
   function showError($status, err) {
@@ -246,13 +342,12 @@
       window.location.href = 'list.html'; // Clear filters shows every game again
     });
     var filtered = filter.sport || filter.date || filter.court || filter.open;
-    RecPB.listGames().then(function (data) {
-      var dayOrder = function (g) { return RecCourts.DAYS.indexOf(g.date) * 1440 + (g.start_min || 0); };
+    loadGames().then(function (data) {
       var games = data.items.filter(function (g) {
         return (!filter.sport || g.sport === filter.sport) && (!filter.date || g.date === filter.date) &&
           (!filter.court || g.court === filter.court) && (!filter.open || g.joined < g.max_players);
       }).sort(function (a, b) { return dayOrder(a) - dayOrder(b); });
-      $list.empty().append(games.map(gameRow));
+      $list.empty().append(games.map(function (g) { return gameRow(g, data.joined); }));
       $('#list-note').text(games.length + (games.length === 1 ? ' game' : ' games') + (filtered ? (games.length === 1 ? ' matches' : ' match') + ' your filters' : ''));
       if (games.length) {
         $status.prop('hidden', true);
@@ -262,6 +357,42 @@
     }).catch(function (err) {
       $('#list-note').text('');
       showError($status, err);
+    });
+  }
+
+  // Profile (home-signed-in.html): games the signed-in user posted and games they joined
+  function initMyGames() {
+    var $posted = $('#my-games');
+    var $joined = $('#joined-games');
+    if (!$posted.length) {
+      return;
+    }
+    var $postedStatus = $('#my-games-status');
+    var $joinedStatus = $('#joined-games-status');
+    var auth = getAuth();
+    if (!auth) {
+      [$postedStatus, $joinedStatus].forEach(function ($s) {
+        $s.empty().append($('<a>', { href: 'login.html', text: 'Sign in' }), ' to see your games.');
+      });
+      return;
+    }
+    var fill = function ($list, $status, games, joinedIds, emptyMessage) {
+      games.sort(function (a, b) { return dayOrder(a) - dayOrder(b); });
+      $list.empty().append(games.map(function (g) { return gameRow(g, joinedIds); }));
+      if (games.length) {
+        $status.prop('hidden', true);
+      } else {
+        $status.empty().append(emptyMessage);
+      }
+    };
+    loadGames().then(function (data) {
+      fill($posted, $postedStatus, data.items.filter(function (g) { return g.owner === auth.record.id; }), data.joined,
+        ['You haven\'t posted any games yet. ', $('<a>', { href: $('a.btn-primary').attr('href'), text: 'Post a game' }), '.']);
+      fill($joined, $joinedStatus, data.items.filter(function (g) { return data.joined[g.id]; }), data.joined,
+        ['You haven\'t joined any games yet. ', $('<a>', { href: 'list.html', text: 'Browse games' }), '.']);
+    }).catch(function (err) {
+      showError($postedStatus, err);
+      showError($joinedStatus, err);
     });
   }
 
@@ -511,10 +642,12 @@
     RecStudy.init($);
     initSearchResults();
     initJoinButtons();
+    initLeaveButtons();
     initCommentForm();
     initAuthHeader();
     initLogin();
     initGameList();
+    initMyGames();
     initGameDetail();
     initGameForm();
   });
