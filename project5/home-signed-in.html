@@ -17,7 +17,7 @@
           <li><a href="home-signed-in.html" aria-current="page">Home</a></li>
           <li><a href="list.html">Browse</a></li>
           <li><a href="add.html">Post</a></li>
-          <li><a href="home-signed-in.html#your-stats">Profile</a></li>
+          <li><a href="home-signed-in.html">Profile</a></li>
         </ul>
       </nav>
       <form class="search-form header-search" action="search.html" method="get" role="search">
@@ -31,74 +31,23 @@
 
   <main id="main" class="container">
     <div class="welcome-header">
-      <h1>Welcome back, Maya</h1>
+      <h1>Your games</h1>
       <a class="btn btn-primary" href="add.html">Post a game</a>
     </div>
 
-    <section class="next-game" aria-labelledby="next-heading">
-      <div>
-        <h2 id="next-heading">Your next game</h2>
-        <p class="next-game-title">Tennis at Tennis Court 2</p>
-        <p>Sat, Oct 3, 10:00&ndash;11:30 am, Tennis Center</p>
-        <p class="joined-status">You're in. 3 of 4 joined.</p>
+    <section aria-labelledby="upcoming-heading">
+      <div class="section-header">
+        <h2 id="upcoming-heading">Games you posted</h2>
       </div>
-      <div class="stacked-actions">
-        <a class="btn" href="detail.html">View game</a>
-        <button type="button" class="btn" aria-label="Drop out of tennis on Saturday, October 3">Drop out</button>
+      <p class="panel-box load-status" id="my-games-status" role="status">Loading your games&hellip;</p>
+      <ul class="game-list" id="my-games"></ul>
+
+      <div class="section-header">
+        <h2 id="joined-heading">Games you joined</h2>
       </div>
+      <p class="panel-box load-status" id="joined-games-status" role="status">Loading your games&hellip;</p>
+      <ul class="game-list" id="joined-games" aria-labelledby="joined-heading"></ul>
     </section>
-
-    <div class="dashboard-layout">
-      <section aria-labelledby="upcoming-heading">
-        <div class="section-header">
-          <h2 id="upcoming-heading">Games you posted</h2>
-        </div>
-        <p class="panel-box load-status" id="my-games-status" role="status">Loading your games&hellip;</p>
-        <ul class="game-list" id="my-games"></ul>
-
-        <div class="section-header">
-          <h2 id="joined-heading">Games you joined</h2>
-        </div>
-        <p class="panel-box load-status" id="joined-games-status" role="status">Loading your games&hellip;</p>
-        <ul class="game-list" id="joined-games" aria-labelledby="joined-heading"></ul>
-      </section>
-
-      <div class="side-column">
-        <section class="panel" id="your-stats" aria-labelledby="stats-heading">
-          <h2 id="stats-heading">Your stats</h2>
-          <div class="panel-box">
-            <dl class="stats">
-              <dt>Games joined this semester</dt>
-              <dd>14</dd>
-              <dt>Most played</dt>
-              <dd>Tennis</dd>
-              <dt>Status</dt>
-              <dd>Regular</dd>
-            </dl>
-            <p class="hint stats-note">Games you drop out of before they start don't count.</p>
-          </div>
-        </section>
-
-        <section class="panel" aria-labelledby="closures-heading">
-          <h2 id="closures-heading">Court closures</h2>
-          <div class="panel-box">
-            <ul class="closure-list">
-              <li class="closure">
-                <p class="closure-title">Court 4, South Gym</p>
-                <p>Closed Wed, Sep 30 for floor repair.</p>
-                <p class="closure-notice">Your basketball game on Wed, Sep 30 at 7:00 pm was canceled. <a href="list.html">Find another basketball game</a></p>
-                <!-- Image: Designed by jemastock / Freepik -->
-                <img class="closure-photo" src="images/basketball-court.jpg" alt="Illustration of a basketball court seen from above, with a light wood floor and white lines.">
-              </li>
-              <li class="closure">
-                <p class="closure-title">Turf Field, Field House</p>
-                <p>Closed Sat, Oct 10 for the club soccer tournament.</p>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </div>
-    </div>
   </main>
 
   <footer class="site-footer">
