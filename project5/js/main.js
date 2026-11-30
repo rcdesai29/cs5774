@@ -131,42 +131,6 @@
     });
   }
 
-  // ----- Comment form (detail.html) -----
-
-  // signed-in user in this prototype
-  var CURRENT_USER = 'Maya';
-
-  // Adds the comment to the list and resets the text box. Empty comments are ignored.
-  function initCommentForm() {
-    var $form = $('.comment-form');
-    if (!$form.length) {
-      return; // not on detail.html
-    }
-
-    $form.on('submit', function (event) {
-      event.preventDefault(); // no server, so stay on this page
-
-      var $input = $('#comment-text');
-      var text = String($input.val()).trim();
-      if (text === '') {
-        $input.trigger('focus');
-        return;
-      }
-
-      // same markup as the existing comments
-      var $comment = $('<li>', { 'class': 'comment' }).append(
-        $('<p>', { 'class': 'comment-author', text: CURRENT_USER + ' ' }).append(
-          $('<time>', { datetime: new Date().toISOString(), text: 'Just now' })
-        ),
-        $('<p>', { text: text })
-      );
-      $('.comment-list').append($comment);
-
-      // clear the box for the next comment
-      $input.val('').attr('placeholder', 'Add another comment').trigger('focus');
-    });
-  }
-
   // ----- PocketBase pages (Project 4B, Project 5). All PocketBase calls go through js/pb.js. -----
 
   var getAuth = RecPB.getAuth;
@@ -396,6 +360,52 @@
     });
   }
 
+  // Join or Leave on a game page for a game you didn't post
+  function initDetailJoin(game, $detail) {
+    var $join = $('#join-btn');
+    var $state = $('#detail-state');
+    var joinId = null;
+    function render() {
+      $detail.toggleClass('is-joined', !!joinId);
+      $state.text('You\'re in').prop('hidden', !joinId);
+      $join.text(joinId ? 'Leave this game' : 'Join game').toggleClass('btn-primary', !joinId).prop('hidden', false).prop('disabled', false);
+    }
+    function setCount(by) {
+      game.joined += by;
+      $('#detail-count').text(game.joined + ' of ' + game.max_players + ' joined');
+    }
+    $join.on('click', function () {
+      if (!getAuth()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      $('#detail-status').prop('hidden', true).removeClass('is-error');
+      $join.prop('disabled', true).text(joinId ? 'Leaving…' : 'Joining…');
+      var request = joinId ? RecPB.leaveGame(joinId).then(function () { joinId = null; setCount(-1); })
+        : RecPB.joinGame(game.id).then(function (join) { joinId = join.id; setCount(1); });
+      request.then(render, function (err) {
+        render();
+        showError($('#detail-status'), err);
+      });
+    });
+    RecPB.myJoinedIds().then(function (ids) {
+      joinId = ids[game.id] || null;
+      render();
+    }, render);
+  }
+
+  // add.html sends ?saved=posted or ?saved=changed after a save; shown once, then dropped from the URL
+  function showSavedNote() {
+    var params = new URLSearchParams(window.location.search);
+    var text = { posted: 'Game posted.', changed: 'Changes saved.' }[params.get('saved')];
+    if (!text) {
+      return;
+    }
+    $('#detail-saved').text(text).prop('hidden', false);
+    params.delete('saved');
+    history.replaceState(null, '', '?' + params.toString());
+  }
+
   function initGameDetail() {
     var $detail = $('#game-detail');
     if (!$detail.length) {
@@ -419,9 +429,15 @@
       $('#court-panel').prop('hidden', game.sport !== 'Tennis'); // the court photo and caption are tennis-only
 
       var auth = getAuth();
-      if (auth && auth.record.id === game.owner) {
-        $('#edit-link').attr('href', 'add.html?id=' + encodeURIComponent(game.id));
-        if (!RecStudy.baseline && game.end_min > game.start_min) {
+      var isMine = auth && auth.record.id === game.owner;
+      $detail.toggleClass('is-mine', !!isMine);
+      if (isMine) {
+        $('#detail-state').text('Your game').prop('hidden', false);
+        // each study condition gets one way to change a game: the grid's Move, or the form's Edit
+        if (RecStudy.baseline || !(game.end_min > game.start_min)) {
+          $('#edit-link').attr('href', 'add.html?id=' + encodeURIComponent(game.id));
+        } else {
+          $('#edit-link').prop('hidden', true);
           $('#move-link').attr('href', 'schedule.html?' + $.param({ sport: game.sport, date: game.date, move: game.id })).prop('hidden', false);
         }
         $('#owner-controls').prop('hidden', false);
@@ -437,7 +453,10 @@
             showError($status, err);
           });
         });
+      } else {
+        initDetailJoin(game, $detail);
       }
+      showSavedNote();
       $status.prop('hidden', true);
       $detail.add('#detail-body').prop('hidden', false);
     }).catch(function (err) {
@@ -552,6 +571,7 @@
     }
 
     if (id) {
+      document.title = 'Edit game | RecPickup';
       $('#form-heading').text('Edit game');
       $('#submit-btn').text('Save changes');
       $('#cancel-link').attr('href', 'detail.html?id=' + encodeURIComponent(id));
@@ -627,7 +647,7 @@
       }
       request.then(function (game) {
         RecStudy.saved(game.sport + ', ' + game.date + ', ' + game.court + ', ' + game.time);
-        window.location.href = 'detail.html?id=' + encodeURIComponent(game.id);
+        window.location.href = 'detail.html?' + $.param({ id: game.id, saved: id ? 'changed' : 'posted' });
       }).catch(function (err) {
         $error.text(err.message);
         RecStudy.error();
@@ -643,7 +663,6 @@
     initSearchResults();
     initJoinButtons();
     initLeaveButtons();
-    initCommentForm();
     initAuthHeader();
     initLogin();
     initGameList();
