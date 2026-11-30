@@ -404,6 +404,9 @@
 
     $form.on('change', '[name=sport]', function () {
       applySport();
+      // same starting counts as the grid's dialog, so both study conditions post the same game
+      $('#min-players').val(C.PLAYER_DEFAULTS[sport()][0]);
+      $('#max-players').val(C.PLAYER_DEFAULTS[sport()][1]);
       renderSlots();
     });
     $date.add($court).add($length).on('change', renderSlots);
