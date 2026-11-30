@@ -28,6 +28,7 @@
     <a class="back-link" href="list.html">Back to results</a>
 
     <p class="panel-box load-status" id="detail-status" role="status">Loading game&hellip;</p>
+    <p class="panel-box save-note" id="detail-saved" role="status" hidden></p>
 
     <div class="game-header" id="game-detail" hidden>
       <div>
@@ -40,7 +41,8 @@
           <span class="spots-count" id="detail-count"></span>
           <span class="spots-needed" id="detail-needed"></span>
         </p>
-        <button type="button" class="btn btn-primary">Join game</button>
+        <p class="game-state" id="detail-state" hidden></p>
+        <button type="button" class="btn btn-primary" id="join-btn" hidden>Join game</button>
         <div class="button-row owner-controls" id="owner-controls" hidden>
           <a class="btn" id="move-link" href="schedule.html" hidden>Move on schedule</a>
           <a class="btn" id="edit-link" href="add.html">Edit</a>
@@ -55,43 +57,9 @@
           <h2 id="notes-heading">Notes</h2>
           <div class="panel-box notes"><p id="detail-notes"></p></div>
         </section>
-
-        <section class="panel" aria-labelledby="comments-heading">
-          <h2 id="comments-heading">Comments</h2>
-          <div class="comments">
-            <form class="comment-form" action="detail.html" method="get">
-              <label class="visually-hidden" for="comment-text">Add a comment</label>
-              <input type="text" id="comment-text" name="comment" placeholder="Add a comment">
-              <button type="submit" class="btn">Post</button>
-            </form>
-            <ol class="comment-list" aria-live="polite">
-              <li class="comment">
-                <p class="comment-author">Dani K. <time datetime="2026-09-29T21:12">Tue 9:12 pm</time></p>
-                <p>The court lights come on at dusk, so 7 is fine even once it gets dark.</p>
-              </li>
-              <li class="comment">
-                <p class="comment-author">Priya S. <time datetime="2026-09-30T13:40">Wed 1:40 pm</time></p>
-                <p>Is it okay if I show up around 7:15? My lab runs late on Thursdays.</p>
-              </li>
-              <li class="comment">
-                <p class="comment-author">Dani K. <time datetime="2026-09-30T14:05">Wed 2:05 pm</time></p>
-                <p>Yes, we'll warm up with some singles until you get here.</p>
-              </li>
-            </ol>
-          </div>
-        </section>
       </div>
 
       <div class="side-column">
-        <section class="panel" aria-labelledby="roster-heading">
-          <h2 id="roster-heading">Roster</h2>
-          <ul class="panel-box roster">
-            <li><span>Dani K.</span> <span class="roster-role">Organizer</span></li>
-            <li><span>Priya S.</span> <span class="roster-role">Regular</span></li>
-            <li><span>Marcus L.</span> <span class="roster-role">New player</span></li>
-          </ul>
-        </section>
-
         <section class="panel" aria-labelledby="court-heading" id="court-panel">
           <h2 id="court-heading">Court</h2>
           <div class="panel-box court-box">
