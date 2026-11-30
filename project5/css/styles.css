@@ -317,12 +317,74 @@ textarea {
   font-size: 1rem;
 }
 
+/* underlined so the time reads as the link to the game's page */
 .game-time a {
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
-.game-time a:hover {
+.own-tag {
+  font-weight: 600;
+  color: #1d5c8f;
+}
+
+/* Games you posted (blue) or joined (green): colored edge, and a label where Join would be */
+.game.is-mine {
+  border-left: 4px solid #1d5c8f;
+}
+
+.game.is-joined {
+  border-left: 4px solid #2d7a4b;
+}
+
+.game-state {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.is-mine .game-state {
+  color: #1d5c8f;
+  background: #eef4fa;
+}
+
+.is-joined .game-state {
+  color: #2d7a4b;
+  background: #eef7f1;
+}
+
+.leave-row {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.leave-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #222222;
+  font: inherit;
   text-decoration: underline;
+  cursor: pointer;
+}
+
+.leave-btn:hover {
+  color: #a12b2b;
+}
+
+.game-list + .section-header {
+  margin-top: 2rem;
+}
+
+.join-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #a12b2b;
+  font-size: 0.875rem;
 }
 
 .game-grid {
